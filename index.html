@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="viewport-fit=cover,width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>小辞 · 个人引导页</title>
+<meta name="description" content="小辞的个人引导页 · 服务入口聚合">
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;600;700&display=swap">
+<style>
+/* ================= 基础 ================= */
+:root{
+  --accent:#8ec5ff;
+  --accent-2:#c7a9ff;
+  --ink:#f2f6fb;
+  --ink-dim:rgba(242,246,251,.66);
+  --glass:rgba(255,255,255,.075);
+  --glass-hover:rgba(255,255,255,.14);
+  --line:rgba(255,255,255,.16);
+  --radius:18px;
+  --font:"Noto Sans SC","PingFang SC","Microsoft YaHei",-apple-system,"Segoe UI",sans-serif;
+  --serif:"Noto Serif SC","Songti SC","SimSun",serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  font-family:var(--font);
+  color:var(--ink);
+  background:#0c1016;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ================= 背景层 ================= */
+.bg{
+  position:fixed;inset:0;z-index:-2;
+  background-image:url("assets/avatar.jpg");
+  background-size:cover;
+  background-position:center 38%;
+  background-repeat:no-repeat;
+  filter:saturate(1.02) contrast(1.02);
+  transform:scale(1.06);
+  animation:bgIn 1.6s ease-out both;
+}
+@keyframes bgIn{from{opacity:0;transform:scale(1.14)}to{opacity:1;transform:scale(1.06)}}
+.bg-mask{
+  position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    linear-gradient(100deg, rgba(6,10,18,.86) 0%, rgba(7,12,20,.62) 34%, rgba(8,13,21,.18) 62%, rgba(6,10,18,.42) 100%),
+    linear-gradient(180deg, rgba(6,10,18,.62) 0%, rgba(6,10,18,.12) 30%, rgba(6,10,18,.6) 74%, rgba(5,9,15,.93) 100%);
+}
+
+/* ================= 布局 ================= */
+.wrap{
+  position:relative;
+  min-height:100vh;
+  min-height:100dvh;
+  display:flex;
+  flex-direction:column;
+  padding:clamp(18px,3.2vw,40px) clamp(18px,5vw,64px);
+}
+
+/* 顶栏 */
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  font-size:13px;letter-spacing:.06em;color:var(--ink-dim);
+  animation:fadeDown .9s .1s ease-out backwards;
+}
+.brand{display:flex;align-items:center;gap:10px}
+.dot{
+  width:8px;height:8px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#b7ffdf,#37d39a 60%,#1b9c74);
+  box-shadow:0 0 12px rgba(55,211,154,.7);
+  animation:pulse 2.4s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(.88)}}
+.topbar .clock{font-variant-numeric:tabular-nums;letter-spacing:.12em}
+
+/* 主内容 */
+main{
+  flex:1;
+  display:flex;flex-direction:column;justify-content:center;
+  gap:clamp(26px,4vw,52px);
+  padding:clamp(30px,6vh,72px) 0;
+  max-width:1180px;width:100%;margin:0 auto;
+}
+
+/* 标题区 */
+.hero{animation:fadeUp 1s .25s cubic-bezier(.2,.7,.2,1) backwards}
+.avatar{
+  width:clamp(76px,8.6vw,96px);height:clamp(76px,8.6vw,96px);
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.4);
+  overflow:hidden;
+  box-shadow:0 12px 44px rgba(0,0,0,.42), 0 0 0 6px rgba(255,255,255,.07), inset 0 1px 0 rgba(255,255,255,.4);
+  margin-bottom:clamp(18px,2.4vw,26px);
+  animation:avatarIn 1.2s .3s cubic-bezier(.2,.7,.2,1) both;
+}
+.avatar img{
+  width:100%;height:100%;object-fit:cover;object-position:center 42%;
+  display:block;transform:scale(1.02);transition:transform .8s cubic-bezier(.2,.7,.2,1);
+}
+.avatar:hover img{transform:scale(1.1)}
+@keyframes avatarIn{from{opacity:0;transform:scale(.82) translateY(10px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.hero-kicker{
+  font-size:12px;letter-spacing:.42em;text-transform:uppercase;
+  color:rgba(255,255,255,.5);margin-bottom:12px;
+}
+.hero h1{
+  font-family:var(--serif);font-weight:600;
+  font-size:clamp(34px,6.2vw,66px);
+  line-height:1.12;letter-spacing:.03em;
+  text-shadow:0 6px 40px rgba(0,0,0,.45);
+}
+.hero h1 em{
+  font-style:normal;
+  background:linear-gradient(100deg,#ffffff,#bfe0ff 45%,#d8c4ff);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.slogan{
+  margin-top:16px;font-size:clamp(14px,1.6vw,16px);
+  color:var(--ink-dim);line-height:1.9;
+  font-weight:300;letter-spacing:.04em;
+}
+.tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+.tag{
+  font-size:12px;letter-spacing:.05em;color:rgba(255,255,255,.72);
+  padding:6px 13px;border-radius:99px;
+  border:1px solid var(--line);background:rgba(255,255,255,.06);
+  backdrop-filter:blur(10px);
+}
+
+/* 服务入口 */
+.services{animation:fadeUp 1s .45s cubic-bezier(.2,.7,.2,1) backwards}
+.sec-head{
+  display:flex;align-items:baseline;gap:14px;margin-bottom:18px;
+}
+.sec-head h2{
+  font-family:var(--serif);font-size:clamp(17px,2vw,20px);font-weight:600;letter-spacing:.14em;
+}
+.sec-head::after{
+  content:"";flex:1;height:1px;
+  background:linear-gradient(90deg,rgba(255,255,255,.28),rgba(255,255,255,0));
+}
+.grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(10px,1.4vw,16px);
+}
+.card{
+  position:relative;display:flex;align-items:center;gap:14px;
+  padding:clamp(15px,1.8vw,20px) clamp(15px,1.8vw,20px);
+  border-radius:var(--radius);
+  border:1px solid var(--line);
+  background:var(--glass);
+  backdrop-filter:blur(16px) saturate(1.1);
+  text-decoration:none;color:var(--ink);
+  overflow:hidden;
+  transition:transform .35s cubic-bezier(.2,.7,.2,1),background .35s,border-color .35s,box-shadow .35s;
+}
+.card::before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(120deg,rgba(142,197,255,.22),rgba(199,169,255,.1) 60%,transparent);
+  opacity:0;transition:opacity .35s;pointer-events:none;
+}
+.card:hover{transform:translateY(-3px);background:var(--glass-hover);border-color:rgba(255,255,255,.32);box-shadow:0 16px 40px rgba(0,0,0,.32)}
+.card:hover::before{opacity:1}
+.ico{
+  flex:0 0 auto;width:42px;height:42px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.14);
+  font-size:19px;
+}
+.meta{min-width:0}
+.meta .name{display:block;font-size:14.5px;font-weight:500;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta .desc{display:block;font-size:11.5px;color:rgba(255,255,255,.5);margin-top:4px;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.arrow{
+  margin-left:auto;flex:0 0 auto;font-size:13px;color:rgba(255,255,255,.35);
+  transition:transform .35s,color .35s;
+}
+.card:hover .arrow{transform:translateX(4px);color:#fff}
+
+/* 页脚统计 */
+footer{
+  animation:fadeUp 1s .62s cubic-bezier(.2,.7,.2,1) both;
+  border-top:1px solid rgba(255,255,255,.1);
+  padding-top:16px;
+  display:flex;flex-wrap:wrap;align-items:center;
+  gap:10px 26px;font-size:12px;color:rgba(255,255,255,.45);
+  letter-spacing:.04em;
+}
+footer b{font-weight:500;color:rgba(255,255,255,.78);font-variant-numeric:tabular-nums}
+footer .sep{opacity:.25}
+
+/* ================= 公告弹窗 ================= */
+.mask{
+  position:fixed;inset:0;z-index:60;
+  display:flex;align-items:center;justify-content:center;padding:22px;
+  background:rgba(5,8,13,.55);
+  backdrop-filter:blur(6px);
+  opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s;
+}
+.mask.on{opacity:1;visibility:visible}
+.modal{
+  width:100%;max-width:440px;
+  border-radius:20px;padding:26px 24px 20px;
+  border:1px solid rgba(255,255,255,.2);
+  background:linear-gradient(160deg,rgba(28,36,50,.96),rgba(14,19,28,.98));
+  box-shadow:0 30px 90px rgba(0,0,0,.6);
+  transform:translateY(14px) scale(.97);transition:transform .45s cubic-bezier(.2,.7,.2,1);
+}
+.mask.on .modal{transform:translateY(0) scale(1)}
+.modal-title{
+  display:flex;align-items:center;gap:9px;
+  font-family:var(--serif);font-size:17px;letter-spacing:.12em;margin-bottom:14px;
+}
+.modal-title span{width:3px;height:16px;border-radius:2px;background:linear-gradient(180deg,var(--accent),var(--accent-2))}
+.modal p{
+  font-size:13.5px;line-height:2;color:rgba(255,255,255,.72);font-weight:300;
+}
+.modal-btns{display:flex;justify-content:flex-end;align-items:center;gap:14px;margin-top:20px}
+.notice-tip{font-size:11.5px;color:rgba(255,255,255,.42);letter-spacing:.05em;margin-right:auto}
+.btn{
+  font-family:var(--font);font-size:13px;letter-spacing:.06em;
+  padding:9px 22px;border-radius:99px;cursor:pointer;
+  color:#0b1119;border:none;
+  background:linear-gradient(120deg,#e6f1ff,#a9cdff);
+  transition:transform .25s,box-shadow .25s;
+}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(142,197,255,.35)}
+
+/* ================= 音乐按钮 ================= */
+.player{
+  position:fixed;left:24px;bottom:24px;z-index:40;
+  display:flex;align-items:center;gap:10px;
+  padding:8px 16px 8px 8px;border-radius:99px;
+  border:1px solid var(--line);background:rgba(14,19,28,.62);
+  backdrop-filter:blur(16px);
+  cursor:pointer;user-select:none;
+  transition:background .3s,border-color .3s;
+}
+.player:hover{background:rgba(20,27,38,.8);border-color:rgba(255,255,255,.3)}
+.disc{
+  width:32px;height:32px;border-radius:50%;
+  background:conic-gradient(from 0deg,#31445c,#6f8fb8,#31445c);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.18);
+}
+.disc i{
+  width:9px;height:9px;border-radius:50%;
+  background:rgba(255,255,255,.85);
+  box-shadow:0 0 8px rgba(255,255,255,.6);
+}
+.player.playing .disc{animation:spin 3.6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.player.need{border-color:rgba(255,255,255,.38)}
+.player.need .disc{animation:needPulse 1.6s ease-in-out infinite}
+.player.need .label{color:#fff}
+@keyframes needPulse{0%,100%{box-shadow:0 0 0 0 rgba(142,197,255,.45)}50%{box-shadow:0 0 0 9px rgba(142,197,255,0)}}
+.player .label{font-size:12px;letter-spacing:.1em;color:rgba(255,255,255,.72)}
+
+/* 提示条 */
+.toast{
+  position:fixed;left:50%;bottom:88px;z-index:70;
+  transform:translate(-50%,14px);
+  padding:10px 18px;border-radius:99px;font-size:12.5px;letter-spacing:.04em;
+  background:rgba(16,22,32,.92);border:1px solid rgba(255,255,255,.18);
+  color:rgba(255,255,255,.85);
+  opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;
+  backdrop-filter:blur(10px);white-space:nowrap;
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ================= 动画 ================= */
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:translateY(0)}}
+
+/* ================= 响应式 ================= */
+@media (max-width:900px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .topbar .clock{display:none}
+}
+@media (max-width:580px){
+  .wrap{padding:16px 18px}
+  .grid{grid-template-columns:1fr}
+  .meta .desc{font-size:11px}
+  main{gap:26px;padding:26px 0 8px}
+  .slogan{font-size:13.5px}
+  .player{left:16px;bottom:16px}
+  footer{gap:8px 16px;font-size:11.5px}
+  .bg{background-position:center 26%}
+  .bg-mask{
+    background:
+      linear-gradient(180deg, rgba(6,10,18,.42) 0%, rgba(6,10,18,.2) 26%, rgba(6,10,18,.72) 62%, rgba(5,9,15,.95) 100%);
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<div class="bg"></div>
+<div class="bg-mask"></div>
+
+<main class="wrap">
+
+  <!-- ========== 顶栏 ========== -->
+  <header class="topbar">
+    <div class="brand"><span class="dot"></span><span>XIAOCI · ONLINE</span></div>
+    <div class="clock"><span id="clock">--:--:--</span></div>
+  </header>
+
+  <!-- ========== 标题区（① 改名字 / 口号） ========== -->
+  <section class="hero">
+    <div class="avatar"><img src="assets/avatar.jpg" alt="小辞"></div>
+    <div class="hero-kicker">XIAOCI · PERSONAL PAGE</div>
+    <h1><em>小辞</em></h1>
+    <p class="slogan">答应自己要去的地方，无论多远都会到达。<br>所有常用入口聚合在这里，一键直达。</p>
+    <div class="tags">
+      <span class="tag">已运行 <b id="days">0</b> 天</span>
+      <span class="tag">今日访问 <b id="today">0</b></span>
+      <span class="tag">持续维护中</span>
+    </div>
+  </section>
+
+  <!-- ========== 服务入口（② 改链接 / 名称 / 描述 / 图标） ========== -->
+  <section class="services">
+    <div class="sec-head"><h2>服务入口</h2></div>
+    <div class="grid">
+
+      <a class="card" href="https://99yfk.cn/shop/686" target="_blank" rel="noopener">
+        <span class="ico">🛒</span>
+        <span class="meta"><span class="name">主卡网</span><span class="desc">24 小时在线 · 自动发货</span></span>
+        <span class="arrow">→</span>
+      </a>
+
+      <a class="card" href="https://shop.bromk.cn/shop/xci" target="_blank" rel="noopener">
+        <span class="ico">🔁</span>
+        <span class="meta"><span class="name">副卡网</span><span class="desc">主站拥堵或无法访问时使用</span></span>
+        <span class="arrow">→</span>
+      </a>
+
+      <a class="card" href="https://qm.qq.com/q/IyNOgHmPim" target="_blank" rel="noopener">
+        <span class="ico">💬</span>
+        <span class="meta"><span class="name">QQ 交流群</span><span class="desc">和平王者无畏①交流群 · 点击加入</span></span>
+        <span class="arrow">→</span>
+      </a>
+
+      <a class="card" href="https://qm.qq.com/q/oAvECddL4A" target="_blank" rel="noopener">
+        <span class="ico">✉️</span>
+        <span class="meta"><span class="name">联系我</span><span class="desc">点击链接加我为 QQ 好友</span></span>
+        <span class="arrow">→</span>
+      </a>
+
+      <a class="card" href="#" target="_blank" rel="noopener">
+        <span class="ico">✨</span>
+        <span class="meta"><span class="name">更多项目</span><span class="desc">全部作品与工具</span></span>
+        <span class="arrow">→</span>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- ========== 页脚 ========== -->
+  <footer>
+    <span>今日访问 <b id="f-today">0</b> 次</span>
+    <span class="sep">·</span>
+    <span>今日 IP <b id="f-ip">0</b> 个</span>
+    <span class="sep">·</span>
+    <span>总访问 <b id="f-total">0</b> 次</span>
+    <span class="sep">·</span>
+    <span>总 IP <b id="f-totalip">0</b> 个</span>
+    <span class="sep">·</span>
+    <span><b id="f-date">----</b></span>
+  </footer>
+
+</main>
+
+<!-- ========== 公告弹窗（③ 改公告内容） ========== -->
+<div class="mask" id="noticeMask">
+  <div class="modal">
+    <div class="modal-title"><span></span>公告</div>
+    <p id="noticeText">欢迎访问本站。所有入口均为直达链接，如遇打不开请先切换备用地址，或在交流群内反馈。</p>
+    <div class="modal-btns">
+      <span class="notice-tip" id="noticeTimer">8 秒后自动关闭</span>
+      <button class="btn" id="noticeOk">我知道了</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== 音乐按钮（④ 放 assets/bgm.mp3 并把 MUSIC_SRC 改开） ========== -->
+<div class="player" id="player">
+  <span class="disc"><i></i></span>
+  <span class="label">Lost Control</span>
+</div>
+<audio id="bgm" loop preload="metadata" src="assets/bgm.m4a" title="已经没有什么能让我睁眼了(Lost Control)"></audio>
+<div class="toast" id="toast">未配置音乐文件</div>
+
+<script>
+/* ================= 配置区 ================= */
+var CONFIG = {
+  startDate : "2024-06-01",                 // 站点上线日期，用于计算「已运行 N 天」
+  music     : "assets/bgm.m4a",             // 背景音乐文件
+  noticeKey : "yunluo_notice_v1",          // 公告本次访问内只弹一次，刷新或重进再次出现
+  noticeSeconds : 8                        // 公告弹窗自动关闭的秒数
+};
+
+/* ================= 公告 ================= */
+(function(){
+  var mask = document.getElementById('noticeMask');
+  var key  = CONFIG.noticeKey;
+  var timer = null, tick = null, left = 0;
+  var timerEl = document.getElementById('noticeTimer');
+  function dismissed(){
+    try{ return sessionStorage.getItem(key) === '1'; }catch(e){ return false; }
+  }
+  function close(){
+    mask.classList.remove('on');
+    clearTimeout(timer); clearInterval(tick);
+  }
+  function open(){
+    mask.classList.add('on');
+    left = CONFIG.noticeSeconds;
+    if(timerEl){ timerEl.textContent = left + ' 秒后自动关闭'; }
+    tick = setInterval(function(){
+      left--;
+      if(timerEl){ timerEl.textContent = left + ' 秒后自动关闭'; }
+      if(left <= 0){ close(); }
+    }, 1000);
+    timer = setTimeout(close, CONFIG.noticeSeconds * 1000);
+  }
+  if(!dismissed()){ requestAnimationFrame(open); }
+  document.getElementById('noticeOk').addEventListener('click', function(){
+    close();
+    try{ sessionStorage.setItem(key, '1'); }catch(e){}
+  });
+})();
+
+/* ================= 时钟 ================= */
+(function(){
+  var clock = document.getElementById('clock');
+  var fdate = document.getElementById('f-date');
+  function pad(n){ return n < 10 ? '0' + n : '' + n; }
+  function tick(){
+    var d = new Date();
+    clock.textContent = pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+    fdate.textContent = d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日';
+  }
+  tick(); setInterval(tick, 1000);
+})();
+
+/* ================= 运行天数 ================= */
+(function(){
+  var start = new Date(CONFIG.startDate + "T00:00:00");
+  var diff = Math.floor((Date.now() - start.getTime()) / 86400000);
+  diff = diff < 0 ? 0 : diff;
+  document.getElementById('days').textContent = diff;
+})();
+
+/* ================= 访问统计（本地演示，真实统计需后端） ================= */
+(function(){
+  var K = 'yunluo_stats_v1';
+  var d = new Date();
+  var todayStr = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+  var s = { total:0, totalIp:0, today:0, todayIp:0, date:'' };
+  try{ s = JSON.parse(localStorage.getItem(K)) || s; }catch(e){}
+  if(s.date !== todayStr){ s.today = 0; s.todayIp = 0; s.date = todayStr; }
+  s.total++; s.today++; s.totalIp++; s.todayIp++;
+  try{ localStorage.setItem(K, JSON.stringify(s)); }catch(e){}
+  document.getElementById('f-total').textContent  = s.total;
+  document.getElementById('f-totalip').textContent = s.totalIp;
+  document.getElementById('f-today').textContent  = s.today;
+  document.getElementById('f-ip').textContent     = s.todayIp;
+  document.getElementById('today').textContent    = s.today;
+})();
+
+/* ================= 音乐 ================= */
+(function(){
+  var player = document.getElementById('player');
+  var audio  = document.getElementById('bgm');
+  var toast  = document.getElementById('toast');
+  var t = null;
+  function tip(msg){
+    toast.textContent = msg;
+    toast.classList.add('on');
+    clearTimeout(t);
+    t = setTimeout(function(){ toast.classList.remove('on'); }, 2200);
+  }
+  function start(){
+    if(!CONFIG.music){ tip('未配置音乐文件'); return; }
+    audio.play().then(function(){
+      player.classList.add('playing');
+      player.classList.remove('need');
+    }).catch(function(){
+      /* 浏览器拦截自动播放：等首次交互再开播 */
+      player.classList.add('need');
+    });
+  }
+  if(CONFIG.music){ audio.src = CONFIG.music; }
+  player.addEventListener('click', function(e){
+    e.stopPropagation();
+    if(audio.paused){ start(); }
+    else{ audio.pause(); player.classList.remove('playing'); }
+  });
+  /* 页面加载后先尝试自动播放；被拦截则在首次点击 / 按键时开播 */
+  window.addEventListener('load', start);
+  document.addEventListener('pointerdown', function once(){ start(); }, { once: true });
+  document.addEventListener('keydown', function once(){ start(); }, { once: true });
+})();
+
+/* ================= 清理预览环境注入的评论浮层 ================= */
+(function(){
+  function strip(){
+    var sels = ['#miaoda-html-comment', '[data-miaoda-overlay]'];
+    sels.forEach(function(sel){
+      document.querySelectorAll(sel).forEach(function(n){
+        if(n.parentNode){ n.parentNode.removeChild(n); }
+      });
+    });
+  }
+  strip();
+  try{
+    var mo = new MutationObserver(strip);
+    mo.observe(document.documentElement, { childList: true, subtree: true });
+  }catch(e){}
+})();
+
+/* ================= 动画兜底：被节流时也保证内容可见 ================= */
+(function(){
+  var safe = function(){
+    ['.topbar', '.hero', '.services'].forEach(function(sel){
+      var el = document.querySelector(sel);
+      if(el){ el.style.animation = 'none'; el.style.opacity = '1'; }
+    });
+  };
+  window.addEventListener('load', function(){ setTimeout(safe, 1600); });
+  setTimeout(safe, 2600);
+})();
+</script>
+</body>
+</html>
